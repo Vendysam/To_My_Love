@@ -1,0 +1,590 @@
+:root {
+  --rose: #d4737a;
+  --deep-rose: #a85860;
+  --cream: #fff5f0;
+  --soft-pink: #f8e8e5;
+  --text: #4a2c2a;
+  --gold: #d4af37;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cormorant Garamond", serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ============= INTRO PAGE ============= */
+#intro-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #f8e8e5 0%, #ffe5e0 50%, #f8e8e5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+#intro-page.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  text-align: center;
+  animation: fadeInScale 1.5s ease-out;
+}
+
+.intro-content h1 {
+  font-family: "Italiana", serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: var(--deep-rose);
+  margin-bottom: 2rem;
+  letter-spacing: 3px;
+}
+
+.intro-content p {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--rose);
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+.enter-btn {
+  background: var(--rose);
+  color: white;
+  border: none;
+  padding: 1.2rem 3rem;
+  font-size: 1.3rem;
+  font-family: "Crimson Text", serif;
+  cursor: pointer;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(212, 115, 122, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  animation: pulse 2s infinite;
+}
+
+.enter-btn:hover {
+  background: var(--deep-rose);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(212, 115, 122, 0.4);
+}
+
+/* Rose Petals Animation */
+.petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10001;
+}
+
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, #ff9db5 0%, #ff6b9d 100%);
+  border-radius: 50% 0 50% 0;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ============= MAIN CONTENT ============= */
+#main-content {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s ease 0.5s,
+    visibility 1s ease 0.5s;
+}
+
+#main-content.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--soft-pink) 0%, var(--cream) 100%);
+}
+
+.hero-content {
+  max-width: 800px;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+.hero h1 {
+  font-family: "Italiana", serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: var(--deep-rose);
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.hero .subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--rose);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+.scroll-indicator {
+  font-size: 2rem;
+  color: var(--rose);
+  animation: bounce 2s infinite;
+  margin-top: 2rem;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  padding: 5rem 2rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-content {
+  max-width: 900px;
+  width: 100%;
+}
+
+.section-title {
+  font-family: "Italiana", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--deep-rose);
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: "❤";
+  display: block;
+  font-size: 2rem;
+  margin-top: 1rem;
+  opacity: 0.6;
+}
+
+/* Love Letter Section */
+#love-letter {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--soft-pink) 100%);
+}
+
+.letter-container {
+  background: white;
+  padding: 4rem 3rem;
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(164, 88, 96, 0.15);
+  border: 1px solid rgba(212, 115, 122, 0.1);
+  position: relative;
+}
+
+.letter-container::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.letter-text {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 2;
+  color: var(--text);
+  text-align: left;
+}
+
+.letter-text p {
+  margin-bottom: 1.5rem;
+}
+
+.signature {
+  text-align: right;
+  font-size: 1.8rem;
+  margin-top: 3rem;
+  font-style: italic;
+  color: var(--rose);
+}
+
+/* Love Notes Section */
+#love-notes {
+  background: var(--cream);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.note-envelope {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 200px;
+}
+
+.note-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.note-envelope.flipped .note-inner {
+  transform: rotateY(180deg);
+}
+
+.note-front,
+.note-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.note-front {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(164, 88, 96, 0.3);
+}
+
+.note-front-content {
+  text-align: center;
+}
+
+.note-front h3 {
+  font-family: "Italiana", serif;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-front p {
+  font-size: 1rem;
+  opacity: 0.9;
+  font-style: italic;
+}
+
+.note-back {
+  background: white;
+  border: 2px solid var(--rose);
+  transform: rotateY(180deg);
+  box-shadow: 0 10px 30px rgba(164, 88, 96, 0.2);
+}
+
+.note-back p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text);
+  text-align: center;
+}
+
+.note-hint {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: var(--rose);
+  font-style: italic;
+}
+
+/* Poem Section */
+#poem {
+  background: linear-gradient(180deg, var(--soft-pink) 0%, var(--cream) 100%);
+}
+
+.poem-container {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4rem 3rem;
+  border-radius: 2px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 115, 122, 0.2);
+  text-align: center;
+}
+
+.poem-text {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  line-height: 2.2;
+  color: var(--text);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.poem-text p {
+  margin-bottom: 1.5rem;
+}
+
+/* Voice Message Section */
+#voice-message {
+  background: var(--cream);
+}
+
+.voice-container {
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(164, 88, 96, 0.15);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.voice-player {
+  margin-top: 2rem;
+}
+
+.voice-btn {
+  background: var(--rose);
+  color: white;
+  border: none;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(212, 115, 122, 0.3);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.voice-btn:hover {
+  transform: scale(1.1);
+  background: var(--deep-rose);
+}
+
+.voice-btn.playing {
+  animation: voicePulse 1.5s infinite;
+}
+
+@keyframes voicePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.voice-instructions {
+  font-size: 1rem;
+  color: var(--rose);
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+/* Music Control */
+.music-control {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  background: var(--rose);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(212, 115, 122, 0.4);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-control:hover {
+  transform: scale(1.1);
+  background: var(--deep-rose);
+}
+
+.music-control.playing {
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--soft-pink) 100%);
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(212, 115, 122, 0.2);
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-message {
+  font-size: 1.5rem;
+  color: var(--deep-rose);
+  margin-bottom: 0.5rem;
+  font-family: "Crimson Text", serif;
+}
+
+.footer-submessage {
+  font-size: 1.2rem;
+  color: var(--rose);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.footer-heart {
+  font-size: 2rem;
+  color: var(--rose);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  10%,
+  30% {
+    transform: scale(1.1);
+  }
+  20%,
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .letter-container,
+  .poem-container,
+  .voice-container {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-message {
+    font-size: 1.2rem;
+  }
+
+  .footer-submessage {
+    font-size: 1rem;
+  }
+}
