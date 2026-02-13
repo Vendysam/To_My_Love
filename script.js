@@ -3,7 +3,7 @@
 // Create rose petals
 function createPetals() {
   const container = document.getElementById("petals-container");
-  const petalCount = 30;
+  const petalCount = 40;
 
   for (let i = 0; i < petalCount; i++) {
     const petal = document.createElement("div");
@@ -42,46 +42,36 @@ function scrollToLetter() {
     behavior: "smooth",
   });
 }
-
 // Voice message control
 let isVoicePlaying = false;
 const voiceAudio = document.getElementById("voiceAudio");
 const voiceBtn = document.getElementById("voiceBtn");
-const voiceInstructions = document.getElementById("voiceInstructions");
+// const voiceInstructions = document.getElementById("voiceInstructions");
 
 function toggleVoice() {
-  if (!voiceAudio.src || voiceAudio.src === window.location.href) {
-    alert(
-      'To add your voice message:\n\n1. Record a voice message (you can use your phone\'s voice recorder)\n2. Save it as an MP3 file\n3. Add it to the same folder as this HTML file\n4. Edit the HTML and add: <source src="your-voice-message.mp3" type="audio/mpeg"> inside the <audio id="voiceAudio"> tag\n\nYou can also add it from a URL if you upload it to a file hosting service!',
-    );
-    return;
-  }
-
   if (isVoicePlaying) {
     voiceAudio.pause();
     voiceAudio.currentTime = 0;
-    voiceBtn.textContent = "▶️";
+    voiceBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
     voiceBtn.classList.remove("playing");
   } else {
-    voiceAudio.play();
-    voiceBtn.textContent = "⏸";
+    voiceAudio.play().catch(function (error) {
+      alert(
+        'Could not play the voice message. Please make sure the file "vnnn.aac" is in the same folder as this HTML file, or try renaming it without special characters (e.g., "valentine.aac").',
+      );
+      console.error("Audio play error:", error);
+    });
+    voiceBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
     voiceBtn.classList.add("playing");
-    voiceInstructions.textContent = "Listening...";
   }
   isVoicePlaying = !isVoicePlaying;
 }
 
 // Reset voice button when audio ends
 voiceAudio.addEventListener("ended", function () {
-  voiceBtn.textContent = "▶️";
+  voiceBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
   voiceBtn.classList.remove("playing");
   isVoicePlaying = false;
-  voiceInstructions.textContent = "Click to play again";
-});
-
-// Check if voice file is loaded
-voiceAudio.addEventListener("loadedmetadata", function () {
-  voiceInstructions.textContent = "Click the button to hear my message ❤️";
 });
 
 // Background music control
